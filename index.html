@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sociologie de l'Éducation — Partie III — Cours + Flashcards</title>
+<meta name="description" content="L'école saisie par la sociologie : l'évolution des analyses théoriques sur l'école — Émilie Grisez" />
+<style>
+  :root{
+    --bg:#0b1020;
+    --surface:#0f172a;
+    --panel:#111b33;
+    --text:#e6eaf2;
+    --muted:#a3adc2;
+    --link:#7aa2ff;
+    --accent:#f472b6;
+    --accent-2:#a78bfa;
+    --warn:#fbbf24;
+    --ok:#34d399;
+    --danger:#fb7185;
+    --chip:#17233e;
+    --border:#1d2a44;
+    --shadow: 0 10px 28px rgba(0,0,0,.35);
+    --radius:16px; --r-sm:12px;
+  }
+  [data-theme="light"]{
+    --bg:#f7fafc;
+    --surface:#ffffff;
+    --panel:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --link:#2563eb;
+    --accent:#db2777;
+    --accent-2:#7c3aed;
+    --warn:#f59e0b;
+    --ok:#22c55e;
+    --danger:#f43f5e;
+    --chip:#e2e8f0;
+    --border:#e5e7eb;
+    --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0; background:var(--bg); color:var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;}
+  a{color:var(--link); text-decoration:none}
+  .container{max-width:1180px; margin:28px auto 100px; padding:0 18px}
+
+  header.hero{
+    background:linear-gradient(140deg, rgba(244,114,182,.15), rgba(167,139,250,.1));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+  }
+
+  .callout.danger {
+    border-left-color: var(--danger);
+    background: linear-gradient(90deg, rgba(251, 113, 133, 0.14), transparent);
+  }
+
+  .hero h1{margin:0 0 6px; font-size: clamp(18px, 3.5vw, 30px)}
+  .hero .sub{margin:0; color:var(--muted)}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .btn{
+    appearance:none; border:1px solid var(--border); background:var(--surface);
+    color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer;
+    font-weight:700; box-shadow:var(--shadow); transition:.18s transform;
+    user-select:none;
+  }
+  .btn:hover{transform: translateY(-1px)}
+  .btn:active{transform: translateY(0)}
+  .btn.primary{background:var(--link); color:#fff; border-color:transparent}
+  .btn.success{background:var(--ok); color:#00140a; border-color:transparent}
+  .btn.warn{background:var(--warn); color:#1b1200; border-color:transparent}
+  .btn.danger-btn{background:var(--danger); color:#fff; border-color:transparent}
+  .btn.ghost{background:transparent}
+
+  .grid{display:grid; grid-template-columns: 1fr; gap:22px; margin-top:22px}
+  @media (min-width: 1000px){ .grid{ grid-template-columns: 440px 1fr } }
+
+  .fc-panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:16px; position:sticky; top:14px; align-self:start;
+  }
+  .fc-header{display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;}
+  .fc-title{margin:0; font-size:20px}
+  .meta{color:var(--muted); font-size:13px; margin-bottom:8px;}
+  .progress{
+    height:10px; border-radius:999px; background:rgba(244,114,182,.18); overflow:hidden; border:1px solid var(--border)
+  }
+  .progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:.25s width}
+  .score{display:flex; gap:8px; align-items:center; margin:10px 0 6px; flex-wrap:wrap;}
+  .score .pill{background:var(--chip); color:var(--muted); border:1px solid var(--border);
+    border-radius:999px; padding:6px 12px; font-weight:700; font-size:12px}
+  .score .pill.good{background:rgba(52,211,153,.2); color:var(--ok); border-color:var(--ok)}
+  .score .pill.bad{background:rgba(251,113,133,.2); color:var(--danger); border-color:var(--danger)}
+  .fc-controls{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px}
+  
+  .fc-cardwrap{margin-top:12px; min-height: 260px;}
+  
+  .flashcard{
+    position: relative; width: 100%; min-height: 260px; cursor: pointer;
+    border-radius: 16px; border: 2px solid var(--border);
+    background: linear-gradient(135deg, rgba(244,114,182,.08), rgba(167,139,250,.08));
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  
+  .fc-face{
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 24px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  
+  .fc-front{background: linear-gradient(135deg, rgba(244,114,182,.1), rgba(167,139,250,.05)); opacity: 1; visibility: visible;}
+  .fc-back{background: linear-gradient(135deg, rgba(167,139,250,.1), rgba(244,114,182,.05)); opacity: 0; visibility: hidden;}
+  .flashcard.flipped .fc-front{opacity: 0; visibility: hidden;}
+  .flashcard.flipped .fc-back{opacity: 1; visibility: visible;}
+  
+  .fc-label{font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--accent); margin-bottom: 12px; padding: 4px 12px; background: rgba(244,114,182,.15); border-radius: 20px;}
+  .fc-back .fc-label{color: var(--accent-2); background: rgba(167,139,250,.15);}
+  .fc-q{font-weight: 700; font-size: 17px; line-height: 1.5; color: var(--text); max-width: 100%;}
+  .fc-a{font-size: 15px; color: var(--text); line-height: 1.6; white-space: pre-line; max-width: 100%; overflow-y: auto; max-height: 180px;}
+  .fc-hint{color: var(--muted); font-size: 12px; margin-top: 16px; padding: 6px 12px; background: rgba(163,173,194,.1); border-radius: 8px;}
+  .fc-result-btns{display: flex; gap: 12px; margin-top: 16px; justify-content: center;}
+  .fc-result-btns .btn{flex: 1; padding: 14px 20px; font-size: 15px;}
+  
+  .btn.icon{display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:14px;}
+  .caps{font-variant: all-small-caps; letter-spacing:.4px}
+  .key{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--chip);
+    border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; font-size: 11px; color: var(--muted);}
+
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow); position:relative;}
+  .card h2{margin-top:0; font-size: clamp(18px, 3vw, 26px)}
+  .card h3{color:var(--accent); margin-top: 1.5rem}
+  .copybar{position:absolute; top:12px; right:12px; display:flex; gap:8px}
+  .callout{border-left:6px solid var(--accent); background:linear-gradient(90deg, rgba(244,114,182,.14), transparent);
+    padding:12px 14px; border-radius: var(--r-sm); margin:12px 0}
+  .callout.ex{border-left-color:var(--accent-2); background:linear-gradient(90deg, rgba(167,139,250,.14), transparent)}
+  .callout.points{border-left-color:#60a5fa; background:linear-gradient(90deg, rgba(96,165,250,.14), transparent)}
+  .callout.warn-box{border-left-color:var(--warn); background:linear-gradient(90deg, rgba(251,191,36,.14), transparent)}
+  mark{background:linear-gradient(180deg, rgba(250,204,21,.36), rgba(250,204,21,.18)); border-radius:4px; padding:0 .2em}
+  ul{margin-top:6px}
+  .toc{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .toc a{padding:8px 10px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--link); font-weight:700; font-size:12px;}
+  .muted{color:var(--muted)}
+  blockquote{border-left:3px solid var(--accent-2); margin:12px 0; padding:8px 14px; background:rgba(167,139,250,.05); border-radius:0 8px 8px 0; font-style:italic;}
+  
+  table.data{width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;}
+  table.data th, table.data td{padding:8px 6px; border:1px solid var(--border); text-align:left;}
+  table.data th{background:var(--chip); font-weight:700;}
+  table.data tr:nth-child(even){background:rgba(122,162,255,.03);}
+
+  @media print{
+    .fc-panel, .toolbar, .copybar, .toc{display:none !important}
+    .grid{grid-template-columns: 1fr}
+    body{background:#fff; color:#000}
+    .card{break-inside: avoid; border-color:#ddd; box-shadow:none}
+  }
+</style>
+</head>
+<body data-theme="dark">
+<div class="container">
+  <header class="hero">
+    <h1>🎓 SOCIOLOGIE DE L'ÉDUCATION — PARTIE III</h1>
+    <p class="sub">L'école saisie par la sociologie : l'évolution des analyses théoriques sur l'école | Émilie Grisez — UVSQ 2025-2026</p>
+    <div class="toolbar">
+      <button class="btn" id="toggleTheme">🌗 Mode clair/sombre</button>
+      <button class="btn warn" id="btnPrint">🖨️ Imprimer / PDF</button>
+      <button class="btn ghost" id="btnScrollFC">🃏 Aller aux flashcards</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid">
+    <!-- ============ FLASHCARDS ============ -->
+    <aside class="fc-panel" id="flashcards">
+      <div class="fc-header">
+        <h2 class="fc-title">Flashcards <span class="caps" style="color:var(--muted)">Théories</span></h2>
+      </div>
+      <p class="meta"><span class="key">Espace</span> retourner · <span class="key">←</span> <span class="key">→</span> naviguer · <span class="key">G</span> su · <span class="key">B</span> pas su</p>
+
+      <div class="score">
+        <span class="pill">Carte <b id="fcIndex">1</b> / <b id="fcTotal">-</b></span>
+        <span class="pill good">✅ <b id="fcGood">0</b></span>
+        <span class="pill bad">❌ <b id="fcBad">0</b></span>
+      </div>
+      <div class="progress"><i id="fcBar"></i></div>
+
+      <div class="fc-controls">
+        <button class="btn icon" id="btnPrev">⬅️ Préc.</button>
+        <button class="btn icon primary" id="btnFlip">🔄 Retourner</button>
+        <button class="btn icon" id="btnNext">Suiv. ➡️</button>
+      </div>
+      <div class="fc-controls">
+        <button class="btn icon" id="btnShuffle">🎲 Mélanger</button>
+        <button class="btn icon" id="btnReset">🔁 Reset</button>
+        <button class="btn icon" id="btnSpeak">🔊 Écouter</button>
+      </div>
+
+      <div class="fc-cardwrap">
+        <div class="flashcard" id="flashcard">
+          <div class="fc-face fc-front">
+            <div class="fc-label">❓ Question</div>
+            <div class="fc-q" id="fcQuestion">Chargement...</div>
+            <div class="fc-hint">Cliquez ou <span class="key">Espace</span></div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-label">✅ Réponse</div>
+            <div class="fc-a" id="fcAnswer">Chargement...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-result-btns">
+        <button class="btn icon success" id="btnKnew">✅ J'ai su</button>
+        <button class="btn icon danger-btn" id="btnDidntKnow">❌ Je n'ai pas su</button>
+      </div>
+    </aside>
+
+    <!-- ============ FICHE DE COURS ============ -->
+    <main>
+      <div class="card">
+        <h2>📚 Sommaire — Partie III</h2>
+        <div class="toc">
+          <a href="#intro">Introduction</a>
+          <a href="#reproduction">A. Théories de la reproduction</a>
+          <a href="#boudon">B. Théorie de Boudon</a>
+          <a href="#dispositions">C. Dispositions familiales/scolaires</a>
+          <a href="#conditions">D. Conditions de scolarisation</a>
+          <a href="#familles">Conclusion : les familles</a>
+          <a href="#vocabulary">Vocabulaire</a>
+        </div>
+      </div>
+
+      <!-- INTRODUCTION -->
+      <section class="card" id="intro">
+        <div class="copybar"><button class="btn ghost" data-copy="#intro">📋 Copier</button></div>
+        <h2>Introduction — Expliquer les inégalités</h2>
+        
+        <div class="callout">
+          <p>La sociologie ne se contente pas de <strong>décrire et mesurer</strong> les inégalités ou leur évolution : elle tente aussi de les <strong>expliquer</strong>.</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Questions centrales de cette partie :</strong></p>
+          <ul>
+            <li>Pourquoi les enfants des classes populaires réussissent-ils/elles <strong>moins bien</strong> scolairement ?</li>
+            <li>Pourquoi les filles obtiennent-elles, jusqu'au bac, de <strong>meilleurs résultats</strong> que les garçons ?</li>
+            <li>Pourquoi les <strong>écarts initiaux</strong> entre élèves s'accroissent-ils par la suite ?</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Plan de la Partie III :</strong></p>
+          <ul>
+            <li><strong>A.</strong> Les théories de la reproduction sociale (Bourdieu et Passeron)</li>
+            <li><strong>B.</strong> Une théorie microsociologique des choix scolaires (Boudon)</li>
+            <li><strong>C.</strong> Dispositions familiales et dispositions scolaires</li>
+            <li><strong>D.</strong> Les conditions de scolarisation (effet établissement, effet classe, effet enseignant)</li>
+            <li><strong>Conclusion :</strong> Et les familles ? Un rapport à l'école socialement différencié</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- A. REPRODUCTION SOCIALE -->
+      <section class="card" id="reproduction">
+        <div class="copybar"><button class="btn ghost" data-copy="#reproduction">📋 Copier</button></div>
+        <h2>A. Les théories de la reproduction sociale (Bourdieu et Passeron)</h2>
+        
+        <div class="callout">
+          <p><strong>La reproduction sociale</strong> = théorie de <mark>Pierre Bourdieu et Jean-Claude Passeron (1970)</mark>, développée notamment dans <em>La Reproduction</em> et <em>Les Héritiers</em>.</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Rappel du contexte :</strong></p>
+          <ul>
+            <li>Profondes mutations des <strong>30 Glorieuses</strong></li>
+            <li>Besoin de <strong>main d'œuvre qualifiée</strong></li>
+            <li>Première enquête de l'<strong>INED sur les inégalités d'entrée en 6ème</strong> (1962)</li>
+          </ul>
+          <p>→ Révèle l'ampleur du <strong>mythe de la méritocratie scolaire</strong>.</p>
+        </div>
+
+        <h3>📖 Les Héritiers (1964)</h3>
+
+        <div class="callout danger">
+          <p><strong>Bourdieu et Passeron remettent en cause deux idées reçues :</strong></p>
+          <ul>
+            <li>Celle selon laquelle il y aurait des élèves <strong>doué·es par nature</strong></li>
+            <li>Celle selon laquelle les <strong>obstacles économiques</strong> suffiraient à expliquer la moindre réussite des jeunes de classes populaires</li>
+          </ul>
+        </div>
+
+        <div class="callout points">
+          <p><strong>L'idée centrale :</strong> L'école <strong>élimine</strong> → une sélection s'est opérée à l'entrée à l'université = un processus d'<mark>« élimination »</mark></p>
+          <p>→ Le fils d'un cadre supérieur a <strong>80 fois plus de chances</strong> d'entrer à l'université.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Différence d'aisance à l'université :</strong></p>
+          <ul>
+            <li>Élèves des classes supérieures : se sentent <strong>« entitled »</strong> (légitimes, autorisé·es à)</li>
+            <li>Élèves des classes populaires : se sentent <strong>« étranger·es »</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Attribution du succès scolaire par enseignant·es et élèves :</strong></p>
+          <ul>
+            <li>Enfants des classes populaires : vivent leur échec comme un <strong>« destin personnel »</strong></li>
+            <li>Enfants de la bourgeoisie : voient leur réussite comme <strong>« la confirmation de dons naturels et personnels »</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <p><strong>Pour Bourdieu et Passeron, l'origine des performances scolaires se trouve dans le milieu familial :</strong></p>
+          <ul>
+            <li><strong>Inégal accès à l'information</strong> et « déterminisme » des « dispositions héritées » (recommandations, relations, cours particuliers, etc.)</li>
+            <li>Transmission de <strong>« l'héritage culturel »</strong> et du <strong>« capital culturel »</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Thèse centrale :</strong> La <strong>culture scolaire</strong> est en fait une <strong>culture savante</strong>, qui est aussi une <strong>culture de classe</strong> (celle des milieux favorisés) :</p>
+          <ul>
+            <li>Niveau de langue</li>
+            <li>Attitude à l'égard du savoir</li>
+            <li>Pratiques culturelles</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Conséquences :</strong></p>
+          <ul>
+            <li>Pour les enfants de milieux populaires → nécessité d'une <strong>acculturation</strong></li>
+            <li>Pour les classes supérieures → cette culture est <strong>déjà intériorisée</strong> dans le milieu familial</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Paradoxe :</strong> Tout en l'enseignant, les écoles elles-mêmes <strong>dénigrent</strong> la culture « scolaire » et <strong>valorisent</strong> la culture « libre » produite dans les milieux des classes supérieures.</p>
+          <p>L'école valorise l'<strong>idéologie du mérite</strong> mais applique l'<strong>idéologie du don</strong>.</p>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Conclusion des Héritiers :</strong></p>
+          <p>= Le système scolaire <mark>favorise les favorisé·es et défavorise les défavorisé·es</mark> et contribue ainsi à la <strong>légitimation</strong> et à la <strong>perpétuation</strong> des inégalités.</p>
+        </div>
+
+        <h3>📖 La Reproduction (1970)</h3>
+
+        <div class="callout points">
+          <p><strong>Concept ajouté :</strong> La <mark>« violence symbolique »</mark></p>
+          <p>= La domination n'est <strong>pas perçue comme telle</strong> par celles/ceux qui la subissent. Elle est <strong>intériorisée</strong> et finit par leur sembler <strong>légitime</strong> (prennent part à leur propre relégation).</p>
+        </div>
+
+        <div class="callout">
+          <p><strong>« Autoélimination »</strong> des jeunes issu·es des classes populaires dans le système scolaire.</p>
+          <p>Dans les sociétés démocratiques, passage d'un <strong>mode de reproduction familial</strong> à un <strong>« mode de reproduction à composante scolaire »</strong> avec le diplôme comme légitimation de cette reproduction des inégalités.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Extension de l'analyse au collège et lycée :</strong></p>
+          <ul>
+            <li>Les jeunes des milieux populaires fréquentent des niveaux que leurs parents n'ont jamais connus</li>
+            <li>Ont accès à une certaine forme d'adolescence</li>
+            <li><strong>MAIS</strong> n'ont pas de meilleures chances de réussite scolaire que leurs parents</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Conséquences :</strong></p>
+          <ul>
+            <li>L'accès au secondaire fait nourrir des <strong>aspirations à la mobilité sociale</strong> qui finissent par être <strong>déçues</strong></li>
+            <li>Entraîne <strong>frustration et désenchantement</strong></li>
+            <li><strong>Dévaluation des diplômes</strong> à mesure qu'ils se banalisent</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- B. BOUDON -->
+      <section class="card" id="boudon">
+        <div class="copybar"><button class="btn ghost" data-copy="#boudon">📋 Copier</button></div>
+        <h2>B. Une théorie microsociologique des choix scolaires (Boudon)</h2>
+        
+        <div class="callout">
+          <p><strong>Raymond Boudon</strong> propose un autre schéma explicatif : sa <strong>théorie microsociologique du choix scolaire</strong>.</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Conception de la scolarité :</strong></p>
+          <p>= <mark>« Une suite de décisions »</mark> avec des bifurcations qui nécessitent de décider de <strong>poursuivre ou d'arrêter</strong>.</p>
+          <p>Poursuivre = un <strong>investissement</strong> que peuvent décider l'élève et sa famille (des <strong>« décisions quasi économiques »</strong> dit Boudon).</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Logique coûts/avantages :</strong></p>
+          <p>Chaque année supplémentaire = des <strong>coûts</strong> et des <strong>avantages</strong> dont l'appréciation varie selon :</p>
+          <ul>
+            <li>Les individus</li>
+            <li>Leur origine sociale</li>
+            <li>Leurs performances scolaires</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Thèse de Boudon (1979) :</strong></p>
+          <p>Il y aurait <mark>« surestimation relative des coûts et des risques et sous-estimation relative des avantages de la scolarisation »</mark> des classes populaires.</p>
+          <p>= Difficultés à <strong>anticiper les bénéfices futurs</strong> pour des classes contraintes de raisonner presque <strong>au jour le jour</strong> du fait de la modestie des ressources.</p>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Conséquences :</strong></p>
+          <ul>
+            <li>Plus les <strong>paliers d'orientation</strong> sont nombreux, plus les écarts potentiels se creusent</li>
+            <li>La <strong>massification scolaire</strong> ne se traduit pas forcément par de la mobilité sociale (pas d'effet mécanique)</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <p><strong>Effets pervers collectifs :</strong></p>
+          <p>Ce qui est <strong>rationnel au niveau individuel</strong> (poursuivre ses études) peut produire des <strong>effets inattendus au niveau collectif</strong> :</p>
+          <ul>
+            <li>Les inégalités sont simplement <strong>déplacées plus loin</strong>, « translatées »</li>
+            <li>Logique d'<strong>inflation et de dévalorisation des diplômes</strong></li>
+          </ul>
+        </div>
+
+        <h3>Bourdieu vs Boudon : des théories contradictoires ?</h3>
+
+        <div class="callout warn-box">
+          <p>Deux théories souvent <strong>opposées de façon caricaturale</strong>, d'autant plus que les deux auteurs ne s'appréciaient guère…</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Similitudes :</strong></p>
+          <ul>
+            <li>Volonté d'<strong>expliquer la persistance</strong> de l'inégalité des chances scolaires</li>
+            <li>Focalisation sur l'<strong>école et la mobilité sociale</strong></li>
+            <li>Constat d'une <strong>corrélation</strong> entre origine sociale et réussite</li>
+            <li><strong>Critique</strong> des politiques de démocratisation scolaire</li>
+            <li><strong>Pessimisme</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Différence d'approche importante :</strong></p>
+          <ul>
+            <li><strong>Pour Bourdieu :</strong> l'école <strong>participe de</strong> la reproduction des inégalités scolaires et sociales</li>
+            <li><strong>Pour Boudon :</strong> ces inégalités trouvent leur source dans un ensemble de <strong>décisions individuelles</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- C. DISPOSITIONS -->
+      <section class="card" id="dispositions">
+        <div class="copybar"><button class="btn ghost" data-copy="#dispositions">📋 Copier</button></div>
+        <h2>C. Dispositions familiales et dispositions scolaires</h2>
+        
+        <div class="callout">
+          <p>On a beaucoup parlé du rôle du « milieu social » ou de l'origine sociale… mais concrètement, <strong>à quoi (qui ?) cela correspond-il ?</strong></p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Tournant des années 1990 :</strong></p>
+          <p>Le rôle de la famille commence à être étudié de façon <strong>empirique</strong>.</p>
+          <p class="muted">(Bourdieu et Boudon évoquaient tous deux l'influence de la famille de façon vague... Bourdieu parlait d'une transmission « osmotique » du capital culturel).</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Nouveaux travaux :</strong></p>
+          <p>Certains sociologues s'intéressent à la façon dont les familles <strong>transmettent des manières de faire, de penser et d'agir</strong> : c'est la <mark>socialisation familiale</mark>.</p>
+          <ul>
+            <li><strong>Lahire (1995)</strong> → étudie les <strong>« configurations familiales »</strong></li>
+            <li><strong>Millet et Thin (2005)</strong> → analysent des <strong>« ruptures scolaires »</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Pourquoi la famille est un agent socialisateur essentiel ?</strong></p>
+          <ul>
+            <li>Elle est la <strong>première instance</strong> de socialisation : les interactions familiales correspondent aux premières interactions de l'enfant ⇒ <mark>socialisation primaire</mark></li>
+            <li>Elle <strong>conditionne la place</strong> laissée aux autres agents de socialisation : le quartier, les amis, l'école…</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <p><strong>Contrôle des sociabilités :</strong></p>
+          <p>→ <strong>Plus on est en haut de l'échelle sociale</strong>, plus les parents contrôlent les sociabilités de leurs enfants.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Intérêt du cadre d'analyse :</strong></p>
+          <p>C'est un cadre intéressant pour penser la question des <strong>inégalités scolaires</strong>… mais aussi les <strong>autres formes d'inégalités sociales</strong> car la socialisation primaire inclut :</p>
+          <ul>
+            <li>Une <strong>socialisation de genre</strong></li>
+            <li>Une <strong>socialisation raciale</strong></li>
+            <li>Etc.</li>
+          </ul>
+          <p class="muted">→ À suivre dans la Partie IV du cours !</p>
+        </div>
+      </section>
+
+      <!-- D. CONDITIONS DE SCOLARISATION -->
+      <section class="card" id="conditions">
+        <div class="copybar"><button class="btn ghost" data-copy="#conditions">📋 Copier</button></div>
+        <h2>D. Les conditions de scolarisation</h2>
+        
+        <div class="callout">
+          <p><strong>Autre piste :</strong> Aller voir ce qui se passe <strong>dans les établissements scolaires</strong>.</p>
+          <p>=> Quels processus concrets à l'œuvre dans les écoles et dans les classes ?</p>
+        </div>
+
+        <h3>1. L'effet établissement</h3>
+
+        <div class="callout warn-box">
+          <p><strong>Constat initial :</strong></p>
+          <p>Bourdieu, Passeron et Boudon ont surtout considéré le système éducatif comme un <strong>ensemble global</strong>, postulant indirectement une <strong>homogénéité</strong> de son fonctionnement.</p>
+          <p>Pourtant, il existe très certainement des <strong>différences</strong>, même dans un pays où l'école est très centralisée.</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Question :</strong> Y a-t-il un <strong>effet école</strong> ? À caractéristiques comparables, la réussite des élèves varie-t-elle entre les écoles ?</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Réponse : OUI</strong></p>
+          <p>La plupart des travaux concluent à l'existence d'un <mark>effet établissement</mark> = certaines écoles sont <strong>plus capables d'élever le niveau moyen</strong> de leurs élèves.</p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Travaux de référence :</strong></p>
+          <ul>
+            <li><strong>Travaux anglo-saxons :</strong> Coleman (1966), Caldas et Bankston (1997)</li>
+            <li><strong>En France (avec le collège unique) :</strong> Duru-Bellat et Mingat (1988), Grisay (1990), Cousin (1993)</li>
+          </ul>
+        </div>
+
+        <div class="callout points">
+          <p><strong>On peut s'intéresser à :</strong></p>
+          <ul>
+            <li>Les <strong>modes d'organisation</strong> des établissements (Paty, 1981)</li>
+            <li>La <strong>composition sociale</strong> des établissements (<em>school mix</em>)</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Deux précisions importantes :</strong></p>
+          <ol>
+            <li>Si cet effet est <strong>significatif</strong>, il est le plus souvent de <strong>faible ampleur</strong> (Duru-Bellat), mais cela dépend des pays.
+              <br><span class="muted">Ex. : Faible ampleur en France, un peu plus élevé au RU où les écoles ont plus d'autonomie (avec vrai pouvoir administratif et pédagogique du directeur)</span></li>
+            <li>L'efficacité d'une école ne <strong>profite pas forcément de manière identique</strong> à tous les élèves. Certains groupes d'élèves peuvent progresser plus que d'autres → école <strong>« inéquitablement efficace »</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Au-delà du niveau moyen :</strong></p>
+          <p>Il faut aussi regarder si les écoles sont capables de <strong>réduire les inégalités</strong> entre les forts et les faibles, ou entre les garçons et les filles.</p>
+          <p>Certaines écoles y parviennent, tandis que d'autres <strong>accroissent les inégalités</strong>.</p>
+        </div>
+
+        <h3>2. L'effet classe et l'effet enseignant</h3>
+
+        <div class="callout">
+          <p>La plupart des travaux s'intéressent à l'effet établissement (plus facile à mesurer…)</p>
+          <p><strong>MAIS</strong>, en matière d'acquisitions scolaires, c'est surtout <mark>au niveau des classes</mark> que se jouent les différences (plus fort que l'effet établissement).</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>En France :</strong></p>
+          <p>On estime que cet <strong>effet classe</strong> explique jusque <mark>18% de la variance</mark> des résultats des élèves = comparable à celui de l'origine sociale des élèves.</p>
+          <p class="muted">(Même si l'effet classe ne dure qu'un an, donc au final moins fort)</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Que peut cacher cet effet classe ?</strong></p>
+          <ul>
+            <li>Effets du <strong>nombre d'élèves</strong></li>
+            <li><strong>Type de public</strong> accueilli</li>
+            <li><strong>Programme</strong></li>
+            <li><strong>Type d'exercices</strong></li>
+            <li>Et <strong>« effet-maître »</strong> ? = effet propre d'un·e enseignant·e spécifique</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Résultat des modèles statistiques :</strong></p>
+          <p>Cet <strong>effet maître est une part importante</strong> de l'effet classe.</p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Constat :</strong> Les <strong>pratiques pédagogiques varient fortement</strong> d'un·e enseignant·e à l'autre, même à l'intérieur d'une même école.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Mesure de l'effet-maître :</strong></p>
+          <ul>
+            <li>Difficile au primaire</li>
+            <li>Plus facile dans le secondaire : les professeur·es n'enseignent qu'une discipline, et à différentes classes</li>
+          </ul>
+          <p><strong>Résultats :</strong></p>
+          <ul>
+            <li>Celles/ceux qui sont « efficaces » dans une classe le sont aussi dans les autres</li>
+            <li>Stabilité des performances des enseignant·es d'une année sur l'autre</li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Important :</strong> Les différences se jouent <strong>non pas sur les caractéristiques des enseignant·es</strong> (sexe, âge, formation, etc.) mais davantage sur la <mark>nature des interactions</mark> entre enseignant·es et élèves.</p>
+        </div>
+
+        <h3>Le cadre d'analyse de Basil Bernstein (1975)</h3>
+
+        <div class="callout points">
+          <p><strong>Trois principes de variation</strong> des activités et de leurs modalités de mise en œuvre dans la classe :</p>
+          <ol>
+            <li><strong>Classification</strong> plus ou moins nette (frontières nettes ou pas entre les différentes matières, différentes activités)</li>
+            <li><strong>Cadrage</strong> plus ou moins fort (règles d'interaction entre enseignant·es et élèves)</li>
+            <li><strong>Évaluation</strong> implicite ou explicite</li>
+          </ol>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Deux types de modèles pédagogiques :</strong></p>
+          <table class="data">
+            <thead>
+              <tr><th>Critère</th><th>Pédagogies visibles</th><th>Pédagogies invisibles</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Classification</td><td>Nette</td><td>Lâche</td></tr>
+              <tr><td>Cadrage</td><td>Fort</td><td>Faible</td></tr>
+              <tr><td>Critères d'évaluation</td><td>Explicites</td><td>Implicites</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Le « malentendu sociocognitif »</h3>
+
+        <div class="callout warn-box">
+          <p><strong>Distinction de Bautier et Rochex :</strong></p>
+          <ul>
+            <li><strong>« Métier d'élève »</strong> = une logique de <strong>survie</strong> (école comme cours d'obstacles pour passer de classe en classe pour aller le plus loin possible et avoir un bon métier)</li>
+            <li><strong>« Travail d'apprenant »</strong> = logique d'<strong>apprentissage</strong> (conférer un sens et une valeur aux activités et contenus d'apprentissage)</li>
+          </ul>
+        </div>
+
+        <h3>La composition des classes</h3>
+
+        <div class="callout">
+          <p><strong>S. Maillard et B. Boutchenik (2019) :</strong></p>
+          <p>La <strong>mixité de niveau</strong> dans les classes est meilleure pour la réussite de la majorité des élèves.</p>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Travaux de Duru-Bellat & Mingat (1997) sur les classes de niveau :</strong></p>
+          <ul>
+            <li>Les élèves progressent d'autant mieux, en moyenne, qu'ils/elles sont dans une <strong>classe de niveau scolaire plus élevé</strong></li>
+            <li>Les élèves scolarisé·es dans les <strong>classes faibles perdent davantage</strong> que ce que les bénéficiaires de classes fortes gagnent</li>
+          </ul>
+          <p>→ D'où leur conclusion d'<mark>« effet pervers »</mark> de la pratique des « classes de niveau »</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>À noter :</strong></p>
+          <p>Ces effets classe et établissement ne sont <strong>pas de la même intensité pour tous les élèves</strong>.</p>
+          <p>Les <strong>plus faibles et les plus populaires</strong>, dont les familles sont éloignées de la culture scolaire, ont <strong>plus à perdre</strong> que les plus fort·es et les « mieux né·es », dont la famille peut compenser (transmission des dispositions scolaires, cours particuliers…).</p>
+        </div>
+      </section>
+
+      <!-- CONCLUSION : FAMILLES -->
+      <section class="card" id="familles">
+        <div class="copybar"><button class="btn ghost" data-copy="#familles">📋 Copier</button></div>
+        <h2>En guise de conclusion : et les familles ? Un rapport à l'école socialement différencié</h2>
+        
+        <h3>A. La conversion des familles populaires aux enjeux scolaires</h3>
+
+        <div class="callout">
+          <p><strong>Fin du 19ème siècle :</strong> La fréquentation de l'école est concurrencée par la <strong>mise au travail précoce</strong> au sein des familles ouvrières et paysannes.</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Jusqu'au milieu du 20ème :</strong></p>
+          <p>Le rapport des familles populaires à l'école reste <strong>distant</strong> car l'école n'est pas identifiée comme une <strong>voie de mobilité sociale</strong>.</p>
+          <p>→ L'école apparaît comme le monde <strong>« des autres »</strong>, inconnu et parfois hostile (Hoggart).</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>À partir des années 1970 :</strong></p>
+          <p>Les familles populaires ont progressivement <strong>adhéré au modèle scolaire</strong> dont elles étaient exclues et dont elles s'excluaient elles-mêmes.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Effets objectifs de cette conversion :</strong></p>
+          <p>Le temps moyen passé à l'<strong>accompagnement scolaire</strong> passe de <mark>25 minutes à 1 heure par jour</mark> dans les ménages ouvriers entre 1992 et 2003.</p>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>POURTANT :</strong></p>
+          <p>La situation scolaire <strong>relative</strong> des élèves populaires <strong>ne s'est pas améliorée</strong>.</p>
+          <p>Les familles populaires <strong>ne maîtrisent pas nécessairement les règles du jeu scolaire</strong>.</p>
+        </div>
+
+        <h3>B. Les parents de classes moyennes et supérieures : des « consommateur·rices d'école » ?</h3>
+
+        <div class="callout">
+          <p><strong>Classes moyennes :</strong></p>
+          <p>Dès le 19ème siècle, une petite bourgeoisie diplômée se construit autour de l'<strong>acquisition de titres scolaires</strong> pour contrebalancer leur faible capital économique. Phénomène qui s'accentue au cours des 30 Glorieuses.</p>
+          <p class="muted">Certaines fractions restent à l'écart : artisan·nes, commerçant·es ou technicien·nes.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Classes supérieures :</strong></p>
+          <p>Division entre un <strong>pôle culturel</strong> et un <strong>pôle économique</strong> qui a longtemps assuré sa reproduction sans passer par l'école.</p>
+          <p>À partir de la fin du 19ème, les capitaux économiques et sociaux ne suffisent plus : les franges économiques des classes supérieures <strong>se tournent aussi vers l'école</strong>.</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Aujourd'hui :</strong></p>
+          <p>Ces différentes fractions des classes moyennes et supérieures sont considérées comme <mark>« consommatrices d'école »</mark>.</p>
+          <p>→ Adoptent des <strong>stratégies diverses</strong> visant à assurer à leurs enfants les meilleurs parcours scolaires, les plus distinctifs :</p>
+          <ul>
+            <li><strong>Stratégie résidentielle</strong></li>
+            <li><strong>Recours au privé</strong></li>
+            <li><strong>Demandes de dérogation</strong></li>
+            <li><strong>« Colonisation »</strong> des établissements scolaires (van Zanten)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- VOCABULAIRE -->
+      <section class="card" id="vocabulary">
+        <div class="copybar"><button class="btn ghost" data-copy="#vocabulary">📋 Copier</button></div>
+        <h2>📖 Vocabulaire et auteurs clés</h2>
+        
+        <h3>🎓 Concepts fondamentaux — Bourdieu & Passeron</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Reproduction sociale</strong></td><td>Théorie selon laquelle l'école reproduit les inégalités sociales en favorisant les favorisés</td></tr>
+            <tr><td><strong>Capital culturel</strong></td><td>Ensemble des ressources culturelles (savoirs, pratiques, goûts) transmises par la famille</td></tr>
+            <tr><td><strong>Héritage culturel</strong></td><td>Transmission familiale de la culture valorisée par l'école</td></tr>
+            <tr><td><strong>Violence symbolique</strong></td><td>Domination intériorisée par ceux qui la subissent, qui leur semble légitime</td></tr>
+            <tr><td><strong>Autoélimination</strong></td><td>Les classes populaires participent à leur propre exclusion du système scolaire</td></tr>
+            <tr><td><strong>Idéologie du don</strong></td><td>Croyance que la réussite scolaire dépend de capacités innées et naturelles</td></tr>
+            <tr><td><strong>Idéologie du mérite</strong></td><td>Croyance que la réussite scolaire récompense l'effort individuel</td></tr>
+            <tr><td><strong>Acculturation</strong></td><td>Processus d'appropriation d'une culture différente de sa culture d'origine</td></tr>
+            <tr><td><strong>Mode de reproduction à composante scolaire</strong></td><td>Reproduction des inégalités via le diplôme dans les sociétés démocratiques</td></tr>
+            <tr><td><strong>Entitled</strong></td><td>Sentiment d'être légitime, autorisé·e à être là (élèves classes supérieures)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>📊 Concepts fondamentaux — Boudon</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Théorie microsociologique</strong></td><td>Approche qui explique les phénomènes sociaux par les décisions individuelles</td></tr>
+            <tr><td><strong>Décisions quasi économiques</strong></td><td>Choix scolaires analysés comme des investissements rationnels (coûts/avantages)</td></tr>
+            <tr><td><strong>Translation des inégalités</strong></td><td>Déplacement des inégalités plus loin dans le parcours scolaire</td></tr>
+            <tr><td><strong>Inflation des diplômes</strong></td><td>Dévalorisation des diplômes à mesure qu'ils deviennent plus courants</td></tr>
+            <tr><td><strong>Effets pervers</strong></td><td>Conséquences négatives non voulues de décisions individuellement rationnelles</td></tr>
+          </tbody>
+        </table>
+
+        <h3>📊 Concepts — Socialisation et famille</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Socialisation familiale</strong></td><td>Transmission par la famille de manières de faire, penser et agir</td></tr>
+            <tr><td><strong>Socialisation primaire</strong></td><td>Première socialisation de l'enfant, dans la famille</td></tr>
+            <tr><td><strong>Configurations familiales</strong></td><td>Lahire (1995) — Étude des différentes formes d'organisation familiale</td></tr>
+            <tr><td><strong>Ruptures scolaires</strong></td><td>Millet et Thin (2005) — Processus menant au décrochage scolaire</td></tr>
+            <tr><td><strong>Transmission « osmotique »</strong></td><td>Expression de Bourdieu pour la transmission diffuse du capital culturel</td></tr>
+          </tbody>
+        </table>
+
+        <h3>📊 Concepts — Effets école/classe/maître</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Effet établissement</strong></td><td>Impact spécifique d'une école sur la réussite des élèves, à caractéristiques égales</td></tr>
+            <tr><td><strong>School mix</strong></td><td>Composition sociale d'un établissement scolaire</td></tr>
+            <tr><td><strong>Effet classe</strong></td><td>Impact du niveau de la classe sur la progression des élèves (jusqu'à 18% de la variance)</td></tr>
+            <tr><td><strong>Effet-maître</strong></td><td>Impact spécifique d'un·e enseignant·e sur les résultats des élèves</td></tr>
+            <tr><td><strong>École inéquitablement efficace</strong></td><td>École dont l'efficacité ne profite pas également à tous les groupes d'élèves</td></tr>
+            <tr><td><strong>Classes de niveau</strong></td><td>Regroupement des élèves par niveau scolaire — produit des « effets pervers »</td></tr>
+                    </tbody>
+        </table>
+
+        <h3>📊 Concepts — Pédagogie (Bernstein)</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Classification</strong></td><td>Bernstein — Frontières plus ou moins nettes entre matières et activités</td></tr>
+            <tr><td><strong>Cadrage</strong></td><td>Bernstein — Règles d'interaction plus ou moins strictes entre enseignant·es et élèves</td></tr>
+            <tr><td><strong>Pédagogies visibles</strong></td><td>Classification nette, cadrage fort, critères d'évaluation explicites</td></tr>
+            <tr><td><strong>Pédagogies invisibles</strong></td><td>Classification lâche, cadrage faible, critères d'évaluation implicites</td></tr>
+            <tr><td><strong>Malentendu sociocognitif</strong></td><td>Décalage entre ce que l'école attend et ce que l'élève comprend</td></tr>
+            <tr><td><strong>Métier d'élève</strong></td><td>Bautier & Rochex — Logique de survie scolaire (passer les obstacles)</td></tr>
+            <tr><td><strong>Travail d'apprenant</strong></td><td>Bautier & Rochex — Logique d'apprentissage (donner sens aux contenus)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>📊 Concepts — Rapport des familles à l'école</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Conversion aux enjeux scolaires</strong></td><td>Adhésion progressive des familles populaires au modèle scolaire (années 1970)</td></tr>
+            <tr><td><strong>« Consommateur·rices d'école »</strong></td><td>Classes moyennes/supérieures adoptant des stratégies pour les meilleurs parcours</td></tr>
+            <tr><td><strong>Stratégie résidentielle</strong></td><td>Choix du lieu d'habitation en fonction de la carte scolaire</td></tr>
+            <tr><td><strong>« Colonisation » des établissements</strong></td><td>van Zanten — Investissement des classes aisées dans certains établissements</td></tr>
+          </tbody>
+        </table>
+
+        <h3>👤 Auteurs à connaître</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Pierre Bourdieu & Jean-Claude Passeron</strong></td><td>Les Héritiers (1964), La Reproduction (1970) — Théorie de la reproduction sociale</td></tr>
+            <tr><td><strong>Raymond Boudon</strong></td><td>L'inégalité des chances (1973, 1979) — Théorie microsociologique des choix scolaires</td></tr>
+            <tr><td><strong>Bernard Lahire</strong></td><td>Tableaux de familles (1995) — Configurations familiales</td></tr>
+            <tr><td><strong>Millet et Thin</strong></td><td>Ruptures scolaires (2005)</td></tr>
+            <tr><td><strong>Coleman</strong></td><td>Rapport Coleman (1966) — Effet établissement (États-Unis)</td></tr>
+            <tr><td><strong>Caldas et Bankston</strong></td><td>1997 — School mix et réussite scolaire</td></tr>
+            <tr><td><strong>Duru-Bellat et Mingat</strong></td><td>1988, 1997 — Effet établissement et classes de niveau en France</td></tr>
+            <tr><td><strong>Grisay</strong></td><td>1990 — Effet établissement</td></tr>
+            <tr><td><strong>Cousin</strong></td><td>1993 — Effet établissement</td></tr>
+            <tr><td><strong>Paty</strong></td><td>1981 — Modes d'organisation des établissements</td></tr>
+            <tr><td><strong>Basil Bernstein</strong></td><td>1975 — Pédagogies visibles/invisibles, classification, cadrage</td></tr>
+            <tr><td><strong>Bautier et Rochex</strong></td><td>Métier d'élève / travail d'apprenant, malentendu sociocognitif</td></tr>
+            <tr><td><strong>Maillard et Boutchenik</strong></td><td>2019 — Mixité de niveau dans les classes</td></tr>
+            <tr><td><strong>Richard Hoggart</strong></td><td>La culture du pauvre — École comme monde « des autres »</td></tr>
+            <tr><td><strong>Agnès van Zanten</strong></td><td>« Colonisation » des établissements par les classes aisées</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SYNTHÈSE -->
+      <section class="card" id="synthese">
+        <div class="copybar"><button class="btn ghost" data-copy="#synthese">📋 Copier</button></div>
+        <h2>🎯 Synthèse — Points essentiels</h2>
+        
+        <div class="callout points">
+          <p><strong>A. Théorie de la reproduction (Bourdieu & Passeron) :</strong></p>
+          <ul>
+            <li>L'école reproduit les inégalités en valorisant la <strong>culture des classes supérieures</strong></li>
+            <li><strong>Capital culturel</strong> transmis par la famille = clé de la réussite</li>
+            <li><strong>Violence symbolique</strong> = les dominés intériorisent leur domination</li>
+            <li><strong>Autoélimination</strong> des classes populaires</li>
+            <li>80 fois plus de chances d'entrer à l'université pour un fils de cadre sup</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <p><strong>B. Théorie de Boudon :</strong></p>
+          <ul>
+            <li>Scolarité = <strong>suite de décisions</strong> rationnelles (coûts/avantages)</li>
+            <li>Classes populaires <strong>surestiment les coûts</strong>, sous-estiment les avantages</li>
+            <li><strong>Translation des inégalités</strong> + inflation des diplômes</li>
+            <li>≠ Bourdieu sur la source des inégalités (individu vs système)</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>C. Dispositions familiales :</strong></p>
+          <ul>
+            <li><strong>Socialisation primaire</strong> = famille comme première instance</li>
+            <li>Lahire : <strong>configurations familiales</strong></li>
+            <li>Contrôle des sociabilités ↑ avec position sociale</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>D. Conditions de scolarisation :</strong></p>
+          <ul>
+            <li><strong>Effet établissement</strong> : significatif mais faible ampleur en France</li>
+            <li><strong>Effet classe</strong> : jusqu'à 18% de la variance, plus fort que l'effet établissement</li>
+            <li><strong>Effet-maître</strong> : part importante de l'effet classe (interactions enseignant-élèves)</li>
+            <li><strong>Classes de niveau</strong> = « effet pervers » (Duru-Bellat & Mingat)</li>
+            <li>Bernstein : <strong>pédagogies visibles vs invisibles</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Conclusion — Familles et école :</strong></p>
+          <ul>
+            <li>Familles populaires : <strong>conversion</strong> aux enjeux scolaires (années 1970) mais ne maîtrisent pas les « règles du jeu »</li>
+            <li>Temps d'accompagnement : de 25 min à 1h/jour (1992-2003) dans les ménages ouvriers</li>
+            <li>Classes moyennes/supérieures : <strong>« consommatrices d'école »</strong> avec stratégies diverses</li>
+            <li>Les effets classe/établissement pénalisent davantage les <strong>plus faibles et les plus populaires</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <p><strong>🎯 Message clé de cette partie :</strong></p>
+          <p>Les inégalités scolaires ne sont pas le fruit du hasard ou du mérite individuel. Elles résultent de <strong>mécanismes sociaux complexes</strong> qui opèrent à différents niveaux : famille, école, classe, interactions. La reproduction sociale n'est pas une fatalité mais le produit de processus identifiables et analysables.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  $('#toggleTheme').addEventListener('click', () => {
+    document.body.setAttribute('data-theme', document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  });
+  $('#btnPrint').addEventListener('click', () => window.print());
+  $('#btnScrollFC').addEventListener('click', () => $('#flashcards').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+
+  $$('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.innerText.trim());
+        btn.textContent = '✅ Copié !';
+        setTimeout(() => btn.textContent = '📋 Copier', 1500);
+      } catch (e) {
+        btn.textContent = '❌ Erreur';
+        setTimeout(() => btn.textContent = '📋 Copier', 1500);
+      }
+    });
+  });
+
+  const CARDS = [
+    { q: "Quels sont les deux ouvrages majeurs de Bourdieu et Passeron sur la reproduction sociale ?", a: "Les Héritiers (1964) et La Reproduction (1970)." },
+    { q: "Quel contexte historique a favorisé l'émergence des théories de la reproduction ?", a: "Les 30 Glorieuses : mutations profondes, besoin de main d'œuvre qualifiée, première enquête INED sur les inégalités d'entrée en 6ème (1962) révélant le mythe de la méritocratie." },
+    { q: "Quelles deux idées reçues Bourdieu et Passeron remettent-ils en cause dans Les Héritiers ?", a: "1) L'idée d'élèves doué·es par nature\n2) L'idée que seuls les obstacles économiques expliquent la moindre réussite des classes populaires." },
+    { q: "Combien de fois plus de chances un fils de cadre supérieur a-t-il d'entrer à l'université selon Les Héritiers ?", a: "80 fois plus de chances qu'un fils d'ouvrier." },
+    { q: "Comment les élèves des classes supérieures vs populaires se sentent-ils à l'université ?", a: "Classes supérieures : « entitled » (légitimes)\nClasses populaires : « étranger·es »" },
+    { q: "Comment les enfants des classes populaires vivent-ils leur échec selon Bourdieu ?", a: "Comme un « destin personnel » (alors que c'est un effet du système)." },
+    { q: "Comment les enfants de la bourgeoisie voient-ils leur réussite selon Bourdieu ?", a: "Comme « la confirmation de dons naturels et personnels »." },
+    { q: "Qu'est-ce que le « capital culturel » ?", a: "L'ensemble des ressources culturelles (savoirs, pratiques, goûts) transmises par la famille et valorisées par l'école." },
+    { q: "Pourquoi la culture scolaire favorise-t-elle les classes supérieures selon Bourdieu ?", a: "Parce que la culture scolaire EST une culture savante qui est aussi une culture de classe (celle des milieux favorisés) : niveau de langue, attitude au savoir, pratiques culturelles." },
+    { q: "Qu'est-ce que l'« acculturation » nécessaire aux enfants des classes populaires ?", a: "Le processus d'appropriation de la culture scolaire, qui leur est étrangère, alors qu'elle est déjà intériorisée par les classes supérieures." },
+    { q: "Quel paradoxe existe entre l'idéologie du mérite et l'idéologie du don à l'école ?", a: "L'école valorise officiellement l'idéologie du mérite mais applique en pratique l'idéologie du don (reconnaissance des aptitudes « naturelles »)." },
+    { q: "Qu'est-ce que la « violence symbolique » ?", a: "La domination n'est pas perçue comme telle par ceux qui la subissent. Elle est intériorisée et finit par leur sembler légitime (ils prennent part à leur propre relégation)." },
+    { q: "Qu'est-ce que l'« autoélimination » ?", a: "Les jeunes des classes populaires s'excluent eux-mêmes du système scolaire en intériorisant leur « infériorité »." },
+    { q: "Qu'est-ce que le « mode de reproduction à composante scolaire » ?", a: "Dans les sociétés démocratiques, passage d'une reproduction familiale directe à une reproduction via le diplôme, qui légitime les inégalités." },
+    { q: "Quelles sont les conséquences de l'accès au secondaire pour les classes populaires selon Bourdieu ?", a: "Aspirations à la mobilité sociale → déception → frustration et désenchantement + dévaluation des diplômes à mesure qu'ils se banalisent." },
+    { q: "Comment Raymond Boudon conçoit-il la scolarité ?", a: "Comme « une suite de décisions » avec des bifurcations nécessitant de choisir entre poursuivre ou arrêter." },
+    { q: "Que sont les « décisions quasi économiques » selon Boudon ?", a: "Les choix scolaires analysés comme des investissements rationnels : chaque année = coûts et avantages à évaluer." },
+    { q: "Quelle est la thèse centrale de Boudon sur les classes populaires ?", a: "Il y aurait « surestimation relative des coûts et des risques et sous-estimation relative des avantages de la scolarisation » par les classes populaires." },
+    { q: "Pourquoi les classes populaires sous-estiment-elles les avantages de la scolarisation selon Boudon ?", a: "Car elles sont contraintes de raisonner presque au jour le jour du fait de la modestie des ressources, donc difficulté à anticiper les bénéfices futurs." },
+    { q: "Qu'est-ce que la « translation » des inégalités ?", a: "Ce qui est rationnel au niveau individuel (poursuivre ses études) produit des effets pervers au niveau collectif : les inégalités sont simplement déplacées plus loin." },
+    { q: "Qu'est-ce que l'inflation des diplômes ?", a: "La dévalorisation progressive des diplômes à mesure qu'ils deviennent plus courants (logique d'inflation)." },
+    { q: "Quelles sont les similitudes entre Bourdieu et Boudon ?", a: "Volonté d'expliquer la persistance des inégalités, focus sur école/mobilité sociale, corrélation origine sociale-réussite, critique de la démocratisation scolaire, pessimisme." },
+    { q: "Quelle est la différence fondamentale entre Bourdieu et Boudon ?", a: "Pour Bourdieu : l'école PARTICIPE de la reproduction des inégalités\nPour Boudon : les inégalités viennent des DÉCISIONS INDIVIDUELLES" },
+    { q: "Qu'est-ce que la « socialisation familiale » ?", a: "La façon dont les familles transmettent des manières de faire, de penser et d'agir à leurs enfants." },
+    { q: "Qu'est-ce que la « socialisation primaire » ?", a: "La première socialisation de l'enfant, qui se fait dans la famille (première instance de socialisation)." },
+    { q: "Que sont les « configurations familiales » étudiées par Lahire (1995) ?", a: "Les différentes formes d'organisation familiale et leur impact sur la réussite scolaire des enfants." },
+    { q: "Comment le contrôle des sociabilités varie-t-il selon la classe sociale ?", a: "Plus on est en haut de l'échelle sociale, plus les parents contrôlent les sociabilités de leurs enfants." },
+    { q: "Qu'est-ce que l'« effet établissement » ?", a: "L'impact spécifique d'une école sur la réussite des élèves, à caractéristiques comparables. Certaines écoles sont plus capables d'élever le niveau moyen." },
+    { q: "Quels auteurs ont travaillé sur l'effet établissement en France ?", a: "Duru-Bellat et Mingat (1988), Grisay (1990), Cousin (1993)." },
+    { q: "L'effet établissement est-il fort ou faible en France ?", a: "Significatif mais de faible ampleur en France (plus fort au Royaume-Uni où les écoles ont plus d'autonomie)." },
+    { q: "Qu'est-ce qu'une école « inéquitablement efficace » ?", a: "Une école dont l'efficacité ne profite pas également à tous les élèves (certains groupes progressent plus que d'autres)." },
+    { q: "Quel pourcentage de la variance des résultats l'effet classe explique-t-il ?", a: "Jusqu'à 18% de la variance des résultats des élèves en France (comparable à l'effet de l'origine sociale)." },
+    { q: "L'effet classe est-il plus fort ou plus faible que l'effet établissement ?", a: "Plus fort que l'effet établissement (c'est au niveau des classes que se jouent les différences en matière d'acquisitions)." },
+    { q: "Qu'est-ce que l'« effet-maître » ?", a: "L'effet propre d'un·e enseignant·e spécifique sur les résultats des élèves. C'est une part importante de l'effet classe." },
+    { q: "Sur quoi se jouent les différences entre enseignants selon les recherches ?", a: "Non pas sur les caractéristiques des enseignant·es (sexe, âge, formation) mais sur la NATURE DES INTERACTIONS entre enseignant·es et élèves." },
+    { q: "Quels sont les trois principes de variation pédagogique selon Bernstein (1975) ?", a: "1) Classification (frontières entre matières)\n2) Cadrage (règles d'interaction)\n3) Évaluation (implicite ou explicite)" },
+    { q: "Qu'est-ce qu'une « pédagogie visible » selon Bernstein ?", a: "Classification nette, cadrage fort, critères d'évaluation explicites." },
+    { q: "Qu'est-ce qu'une « pédagogie invisible » selon Bernstein ?", a: "Classification lâche, cadrage faible, critères d'évaluation implicites." },
+    { q: "Quelle est la différence entre « métier d'élève » et « travail d'apprenant » ?", a: "Métier d'élève = logique de survie (passer les obstacles)\nTravail d'apprenant = logique d'apprentissage (donner sens aux contenus)" },
+    { q: "Qui a introduit la distinction métier d'élève / travail d'apprenant ?", a: "Bautier et Rochex." },
+    { q: "Que montrent Maillard et Boutchenik (2019) sur la composition des classes ?", a: "La mixité de niveau dans les classes est meilleure pour la réussite de la majorité des élèves." },
+    { q: "Quel est l'« effet pervers » des classes de niveau selon Duru-Bellat & Mingat (1997) ?", a: "Les élèves des classes faibles perdent davantage que ce que les bénéficiaires de classes fortes gagnent." },
+    { q: "Qui est le plus pénalisé par les effets classe et établissement ?", a: "Les plus faibles et les plus populaires, dont les familles sont éloignées de la culture scolaire et ne peuvent pas compenser." },
+    { q: "Comment le rapport des familles populaires à l'école a-t-il évolué ?", a: "Distant jusqu'au milieu du 20ème (école = monde « des autres »), puis adhésion progressive au modèle scolaire à partir des années 1970." },
+    { q: "Comment le temps d'accompagnement scolaire a-t-il évolué dans les ménages ouvriers ?", a: "De 25 minutes à 1 heure par jour entre 1992 et 2003." },
+    { q: "Pourquoi la situation scolaire relative des élèves populaires ne s'est-elle pas améliorée malgré leur conversion aux enjeux scolaires ?", a: "Les familles populaires ne maîtrisent pas nécessairement les « règles du jeu scolaire »." },
+    { q: "Pourquoi les classes moyennes se sont-elles construites autour des titres scolaires ?", a: "Pour contrebalancer leur faible capital économique par l'acquisition de diplômes (dès le 19ème siècle, accentué pendant les 30 Glorieuses)." },
+    { q: "Qu'est-ce que les « consommateur·rices d'école » ?", a: "Les classes moyennes et supérieures qui adoptent des stratégies diverses pour assurer les meilleurs parcours scolaires à leurs enfants." },
+    { q: "Quelles sont les stratégies des « consommateur·rices d'école » ?", a: "Stratégie résidentielle, recours au privé, demandes de dérogation, « colonisation » des établissements (van Zanten)." },
+    { q: "Qu'est-ce que la « colonisation » des établissements selon van Zanten ?", a: "L'investissement massif des classes aisées dans certains établissements pour les transformer à leur avantage." },
+    { q: "Qu'est-ce que le « school mix » ?", a: "La composition sociale d'un établissement scolaire." },
+    { q: "Que signifie « entitled » dans le contexte de Bourdieu ?", a: "Se sentir légitime, autorisé·e à être là — sentiment des élèves des classes supérieures à l'université." },
+    { q: "Qu'étudie Millet et Thin (2005) ?", a: "Les « ruptures scolaires » — processus menant au décrochage scolaire." },
+    { q: "Qu'est-ce que le « malentendu sociocognitif » ?", a: "Le décalage entre ce que l'école attend et ce que l'élève comprend de ces attentes." },
+    { q: "Qui est Richard Hoggart et quel est son apport ?", a: "Auteur de La culture du pauvre. Il décrit l'école comme le monde « des autres » pour les classes populaires, inconnu et parfois hostile." },
+    { q: "Pourquoi l'effet-maître est-il plus facile à mesurer dans le secondaire ?", a: "Les professeur·es n'enseignent qu'une discipline et à différentes classes, permettant de comparer leur efficacité." },
+    { q: "Qu'observe-t-on sur la stabilité des performances enseignantes ?", a: "Les enseignant·es efficaces dans une classe le sont aussi dans les autres, et cette efficacité est stable d'une année sur l'autre." },
+    { q: "Pourquoi le pôle économique des classes supérieures s'est-il tourné vers l'école ?", a: "À partir de la fin du 19ème siècle, les capitaux économiques et sociaux ne suffisent plus pour assurer la reproduction sociale." },
+    { q: "Quelle est la thèse centrale de la Partie III du cours ?", a: "La sociologie explique les inégalités scolaires par : la reproduction sociale (Bourdieu), les choix rationnels (Boudon), la socialisation familiale, et les conditions de scolarisation (effets établissement/classe/maître)." },
+    { q: "Que révèle l'enquête INED de 1962 ?", a: "L'ampleur du mythe de la méritocratie scolaire, montrant des inégalités massives d'entrée en sixième selon l'origine sociale." },
+    { q: "Qu'est-ce que la transmission « osmotique » du capital culturel selon Bourdieu ?", a: "Une transmission diffuse, non intentionnelle, qui se fait par imprégnation dans le milieu familial." },
+    { q: "Pourquoi l'effet classe ne dure-t-il qu'un an ?", a: "Parce que les élèves changent de classe et d'enseignant·e chaque année, contrairement à l'effet famille qui est continu." },
+    { q: "Qu'est-ce qui distingue les pédagogies efficaces pour les classes populaires ?", a: "Les pédagogies visibles (explicites) sont généralement plus efficaces pour les élèves des classes populaires qui ont moins de familiarité avec les codes implicites de l'école." },
+    { q: "Quelles sont les trois questions centrales auxquelles la Partie III tente de répondre ?", a: "1) Pourquoi les enfants des classes populaires réussissent moins bien ?\n2) Pourquoi les filles ont de meilleurs résultats jusqu'au bac ?\n3) Pourquoi les écarts initiaux s'accroissent ?" }
+  ];
+
+  let currentIndex = 0;
+  let cardOrder = CARDS.map((_, i) => i);
+  let isFlipped = false;
+  let goodCount = 0;
+  let badCount = 0;
+
+  const flashcard = $('#flashcard');
+  const fcQuestion = $('#fcQuestion');
+  const fcAnswer = $('#fcAnswer');
+  const fcIndex = $('#fcIndex');
+  const fcTotal = $('#fcTotal');
+  const fcBar = $('#fcBar');
+  const fcGood = $('#fcGood');
+  const fcBad = $('#fcBad');
+
+  fcTotal.textContent = CARDS.length;
+
+  function updateCard() {
+    const card = CARDS[cardOrder[currentIndex]];
+    fcQuestion.textContent = card.q;
+    fcAnswer.textContent = card.a;
+    fcIndex.textContent = currentIndex + 1;
+    fcBar.style.width = ((currentIndex + 1) / CARDS.length * 100) + '%';
+    isFlipped = false;
+    flashcard.classList.remove('flipped');
+  }
+
+  function updateScore() {
+    fcGood.textContent = goodCount;
+    fcBad.textContent = badCount;
+  }
+
+  function flipCard() {
+    isFlipped = !isFlipped;
+    flashcard.classList.toggle('flipped', isFlipped);
+  }
+
+  function nextCard() {
+    currentIndex = (currentIndex + 1) % CARDS.length;
+    updateCard();
+  }
+
+  function prevCard() {
+    currentIndex = (currentIndex - 1 + CARDS.length) % CARDS.length;
+    updateCard();
+  }
+
+  function shuffleCards() {
+    for (let i = cardOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]];
+    }
+    currentIndex = 0;
+    updateCard();
+  }
+
+  function resetCards() {
+    cardOrder = CARDS.map((_, i) => i);
+    currentIndex = 0;
+    goodCount = 0;
+    badCount = 0;
+    updateCard();
+    updateScore();
+  }
+
+  function speakText() {
+    const text = isFlipped ? CARDS[cardOrder[currentIndex]].a : CARDS[cardOrder[currentIndex]].q;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'fr-FR';
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  function markKnew() { goodCount++; updateScore(); nextCard(); }
+  function markDidntKnow() { badCount++; updateScore(); nextCard(); }
+
+  flashcard.addEventListener('click', flipCard);
+  $('#btnFlip').addEventListener('click', flipCard);
+  $('#btnNext').addEventListener('click', nextCard);
+  $('#btnPrev').addEventListener('click', prevCard);
+  $('#btnShuffle').addEventListener('click', shuffleCards);
+  $('#btnReset').addEventListener('click', resetCards);
+  $('#btnSpeak').addEventListener('click', speakText);
+  $('#btnKnew').addEventListener('click', markKnew);
+  $('#btnDidntKnow').addEventListener('click', markDidntKnow);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    switch(e.code) {
+      case 'Space': e.preventDefault(); flipCard(); break;
+      case 'ArrowRight': e.preventDefault(); nextCard(); break;
+      case 'ArrowLeft': e.preventDefault(); prevCard(); break;
+      case 'KeyG': e.preventDefault(); markKnew(); break;
+      case 'KeyB': e.preventDefault(); markDidntKnow(); break;
+    }
+  });
+
+  updateCard();
+  updateScore();
+})();
+</script>
+</body>
+</html>
